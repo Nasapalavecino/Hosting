@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marcelo Palavecino – Consultor en Educación y Nuevas Tecnologías</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --deep: #112240;
+    --teal: #0d9488;
+    --teal-light: #14b8a6;
+    --gold: #d4a847;
+    --gold-light: #f0c84a;
+    --cream: #f5f0e8;
+    --text: #e8e4dc;
+    --muted: #8a99b3;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ===== NOISE OVERLAY ===== */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 900;
+    padding: 1.2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(20px);
+    background: rgba(10, 22, 40, 0.85);
+    border-bottom: 1px solid rgba(212, 168, 71, 0.15);
+    transition: all 0.3s ease;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ===== HERO ===== */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 0 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 80% 50%, rgba(13, 148, 136, 0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(212, 168, 71, 0.06) 0%, transparent 70%),
+      linear-gradient(135deg, var(--navy) 0%, var(--deep) 100%);
+  }
+
+  .hero-grid-lines {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(13, 148, 136, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(13, 148, 136, 0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding-top: 6rem;
+    animation: fadeInUp 1s ease both;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--teal-light);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--teal-light);
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5vw, 5rem);
+    line-height: 1.05;
+    color: var(--cream);
+    margin-bottom: 0.25rem;
+  }
+
+  h1 span {
+    color: var(--gold);
+    display: block;
+  }
+
+  .hero-tagline {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 480px;
+    line-height: 1.7;
+    margin: 1.5rem 0 2.5rem;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--teal);
+    color: white;
+    padding: 0.9rem 2rem;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    font-weight: 500;
+    transition: all 0.3s;
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn-primary:hover {
+    background: var(--teal-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(13, 148, 136, 0.3);
+  }
+
+  .btn-outline {
+    border: 1px solid rgba(212, 168, 71, 0.4);
+    color: var(--gold);
+    padding: 0.9rem 2rem;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    font-weight: 500;
+    transition: all 0.3s;
+  }
+
+  .btn-outline:hover {
+    background: rgba(212, 168, 71, 0.1);
+    border-color: var(--gold);
+  }
+
+  .hero-stats {
+    position: relative;
+    z-index: 2;
+    padding-top: 6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    align-items: flex-end;
+    animation: fadeInUp 1s ease 0.2s both;
+  }
+
+  .stat-card {
+    background: rgba(17, 34, 64, 0.8);
+    border: 1px solid rgba(212, 168, 71, 0.15);
+    border-radius: 12px;
+    padding: 1.5rem 2rem;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s, border-color 0.3s;
+    min-width: 180px;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(212, 168, 71, 0.4);
+  }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    color: var(--gold);
+    line-height: 1;
+    font-weight: 900;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 0.5rem;
+  }
+
+  /* ===== SECTION BASE ===== */
+  section {
+    padding: 6rem 4rem;
+    position: relative;
+  }
+
+  .section-header {
+    margin-bottom: 3.5rem;
+  }
+
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--teal-light);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: var(--teal-light);
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    color: var(--cream);
+    line-height: 1.15;
+  }
+
+  h2 em {
+    color: var(--gold);
+    font-style: normal;
+  }
+
+  /* ===== SERVICES ===== */
+  #servicios {
+    background: var(--deep);
+    border-top: 1px solid rgba(212, 168, 71, 0.1);
+    border-bottom: 1px solid rgba(212, 168, 71, 0.1);
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .service-card {
+    background: var(--navy);
+    border: 1px solid rgba(13, 148, 136, 0.2);
+    border-radius: 16px;
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--teal), var(--gold));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+  }
+
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-card:hover {
+    border-color: rgba(13, 148, 136, 0.5);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  }
+
+  .service-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+
+  .service-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    color: var(--cream);
+    margin-bottom: 1rem;
+  }
+
+  .service-card p {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .service-card ul {
+    list-style: none;
+    margin-top: 1rem;
+  }
+
+  .service-card ul li {
+    font-size: 0.82rem;
+    color: var(--muted);
+    padding: 0.3rem 0;
+    padding-left: 1rem;
+    position: relative;
+  }
+
+  .service-card ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--teal);
+    font-size: 0.7rem;
+  }
+
+  /* ===== TRAYECTORIA ===== */
+  #trayectoria {
+    background:
+      radial-gradient(ellipse 50% 60% at 10% 50%, rgba(212, 168, 71, 0.04) 0%, transparent 70%),
+      var(--navy);
+  }
+
+  .timeline {
+    position: relative;
+    max-width: 900px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--teal), var(--gold), transparent);
+  }
+
+  .timeline-item {
+    padding-left: 3rem;
+    padding-bottom: 3rem;
+    position: relative;
+    animation: fadeInUp 0.6s ease both;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -5px;
+    top: 6px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--teal);
+    border: 2px solid var(--navy);
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.3);
+  }
+
+  .timeline-year {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--teal-light);
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .timeline-item h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--cream);
+    margin-bottom: 0.4rem;
+  }
+
+  .timeline-item p {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.6;
+    max-width: 600px;
+  }
+
+  /* ===== FORMACION ===== */
+  #formacion { background: var(--deep); }
+
+  .formation-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .formation-card {
+    background: var(--navy);
+    border: 1px solid rgba(212, 168, 71, 0.12);
+    border-radius: 12px;
+    padding: 2rem;
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    transition: all 0.3s;
+  }
+
+  .formation-card:hover {
+    border-color: rgba(212, 168, 71, 0.35);
+    transform: translateX(6px);
+  }
+
+  .formation-year-badge {
+    background: rgba(212, 168, 71, 0.1);
+    border: 1px solid rgba(212, 168, 71, 0.3);
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    padding: 0.5rem 0.75rem;
+    border-radius: 8px;
+    min-width: 60px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .formation-card h3 {
+    font-size: 0.95rem;
+    color: var(--cream);
+    font-weight: 500;
+    margin-bottom: 0.3rem;
+  }
+
+  .formation-card .institution {
+    font-size: 0.8rem;
+    color: var(--teal-light);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* ===== CLIENTES ===== */
+  #clientes {
+    background: var(--navy);
+    text-align: center;
+  }
+
+  .clients-logos {
+    display: flex;
+    justify-content: center;
+    gap: 4rem;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 3rem;
+  }
+
+  .client-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--muted);
+    padding: 1rem 2rem;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    transition: all 0.3s;
+    letter-spacing: 0.05em;
+  }
+
+  .client-logo:hover {
+    color: var(--cream);
+    border-color: rgba(212, 168, 71, 0.3);
+    background: rgba(212, 168, 71, 0.05);
+  }
+
+  /* ===== CONTACTO ===== */
+  #contacto {
+    background:
+      radial-gradient(ellipse 60% 70% at 50% 0%, rgba(13, 148, 136, 0.08) 0%, transparent 70%),
+      var(--deep);
+  }
+
+  .contact-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .contact-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--cream);
+    margin-bottom: 1rem;
+  }
+
+  .contact-info p {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 2rem;
+  }
+
+  .contact-detail {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.88rem;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+  }
+
+  .contact-detail span.icon {
+    color: var(--teal);
+    font-size: 1rem;
+    width: 20px;
+    text-align: center;
+  }
+
+  /* ===== FORM ===== */
+  .contact-form {
+    background: var(--navy);
+    border: 1px solid rgba(13, 148, 136, 0.2);
+    border-radius: 16px;
+    padding: 2.5rem;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .form-group.full { grid-column: 1 / -1; }
+
+  label {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  input, textarea, select {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    outline: none;
+    width: 100%;
+  }
+
+  input:focus, textarea:focus, select:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+  }
+
+  textarea { resize: vertical; min-height: 120px; }
+
+  select option { background: var(--deep); }
+
+  .form-submit {
+    margin-top: 1.5rem;
+    width: 100%;
+    background: linear-gradient(135deg, var(--teal), var(--teal-light));
+    color: white;
+    padding: 1rem;
+    border-radius: 8px;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .form-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(13, 148, 136, 0.35);
+  }
+
+  .form-note {
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 0.75rem;
+  }
+
+  #form-success {
+    display: none;
+    text-align: center;
+    padding: 2rem;
+  }
+
+  #form-success h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--teal-light);
+    margin-bottom: 0.5rem;
+  }
+
+  #form-success p {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: #060d1a;
+    border-top: 1px solid rgba(212, 168, 71, 0.1);
+    padding: 2.5rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer .logo {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 1.1rem;
+  }
+
+  footer p {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    #hero { grid-template-columns: 1fr; padding: 6rem 1.5rem 3rem; }
+    .hero-stats { flex-direction: row; justify-content: flex-start; align-items: flex-start; padding-top: 0; flex-wrap: wrap; }
+    section { padding: 4rem 1.5rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .formation-grid { grid-template-columns: 1fr; }
+    .contact-wrapper { grid-template-columns: 1fr; }
+    .form-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; padding: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">M. Palavecino</div>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#trayectoria">Trayectoria</a></li>
+    <li><a href="#formacion">Formación</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a href="#contacto" class="btn-primary" style="padding:0.6rem 1.4rem;font-size:0.8rem;">Consultar</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-lines"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Consultor · Educador · Gestor Institucional</div>
+    <h1>
+      Marcelo
+      <span>Palavecino</span>
+    </h1>
+    <p class="hero-tagline">
+      Especialista en Educación y Nuevas Tecnologías con más de 42 años de trayectoria. 
+      Asesor del BID y el PNUD, director de instituciones educativas y referente en 
+      integración de TICs en el aula.
+    </p>
+    <div class="hero-ctas">
+      <a href="#servicios" class="btn-primary">Ver Servicios</a>
+      <a href="#contacto" class="btn-outline">Solicitar Asesoría</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-card">
+      <div class="stat-number">42</div>
+      <div class="stat-label">Años en Educación</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">500+</div>
+      <div class="stat-label">Horas de Capacitación</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">BID</div>
+      <div class="stat-label">& PNUD Consultor</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div class="section-header reveal">
+    <div class="section-label">Áreas de Expertise</div>
+    <h2>Servicios de <em>Consultoría</em></h2>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <span class="service-icon">💡</span>
+      <h3>Consultoría en Nuevas Tecnologías y Educación</h3>
+      <p>Asesoramiento experto para organismos públicos, privados e internacionales en la integración estratégica de tecnologías en los procesos educativos.</p>
+      <ul>
+        <li>Integración de TICs en todos los niveles educativos</li>
+        <li>Diseño de entornos virtuales de aprendizaje</li>
+        <li>Capacitación docente en herramientas digitales</li>
+        <li>Evaluación de proyectos tecnológicos educativos</li>
+        <li>Consultoría para organismos nacionales e internacionales</li>
+      </ul>
+    </div>
+
+    <div class="service-card reveal">
+      <span class="service-icon">🏛️</span>
+      <h3>Asesoramiento en Gestión de Instituciones Educativas</h3>
+      <p>Acompañamiento a directivos y equipos de conducción para el desarrollo de una gestión institucional eficaz, estratégica y orientada a la mejora continua.</p>
+      <ul>
+        <li>Diagnóstico y planificación institucional</li>
+        <li>Gestión del cambio y liderazgo pedagógico</li>
+        <li>Diseño de planes de mejora educativa</li>
+        <li>Articulación entre niveles educativos</li>
+        <li>Supervisión y evaluación de proyectos institucionales</li>
+      </ul>
+    </div>
+
+    <div class="service-card reveal">
+      <span class="service-icon">🔬</span>
+      <h3>Desarrollo de Modelos Didácticos para Ciencias y Tecnología</h3>
+      <p>Creación y validación de materiales, secuencias y propuestas pedagógicas innovadoras para la enseñanza de ciencias exactas, física y tecnología.</p>
+      <ul>
+        <li>Diseño curricular basado en competencias</li>
+        <li>Desarrollo de materiales educativos de ciencias</li>
+        <li>Laboratorios de simulación y experimentación</li>
+        <li>Propuestas para ferias de ciencia y tecnología</li>
+        <li>Formación de formadores en educación tecnológica</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- TRAYECTORIA -->
+<section id="trayectoria">
+  <div class="section-header reveal">
+    <div class="section-label">Historial Profesional</div>
+    <h2>Una trayectoria de <em>42 años</em></h2>
+  </div>
+
+  <div class="timeline">
+    <div class="timeline-item reveal">
+      <div class="timeline-year">2019 – 2023</div>
+      <h3>Supervisor de Nivel Medio – Alto Valle Oeste Zona III</h3>
+      <p>Supervisión pedagógica e institucional del nivel medio en la Provincia de Río Negro. Acompañamiento a directivos y docentes de escuelas técnicas y medias.</p>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-year">2013 – 2023</div>
+      <h3>Director Titular – CET Nº15, Cipolletti</h3>
+      <p>Conducción del Centro de Educación Técnica Nº 15 de Cipolletti, cargo obtenido por Concurso Regular de Antecedentes y Oposición.</p>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-year">2013 – 2018</div>
+      <h3>Director Titular – CEM Nº38, San Antonio Oeste</h3>
+      <p>Dirección del Centro de Educación Media Nº 38, cargo obtenido por Concurso Regular de Antecedentes y Oposición.</p>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-year">2010 – 2013</div>
+      <h3>Secretario Académico – Facultad de Ciencias Médicas, UNCOMA</h3>
+      <p>Gestión académica estratégica, presidencia de la Comisión de revisión del Plan de Estudios de Medicina, y dirección de programas de mejoramiento de la enseñanza.</p>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-year">2002 – 2006</div>
+      <h3>Consultor del BID – Ministerio de Educación de Río Negro</h3>
+      <p>Formador de formadores en Educación Tecnológica. Dictó más de 500 horas de capacitación para docentes de escuelas técnicas a nivel provincial.</p>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-year">2004</div>
+      <h3>Asesor del PNUD – Desarrollo de Materiales Educativos</h3>
+      <p>Asesor experto en ciencias para el desarrollo de material educativo de ciencias y tecnología, convocatoria INET – Ministerio de Educación de la Nación.</p>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-year">1998 – 2003</div>
+      <h3>Coordinador CEDECYT / CEPET</h3>
+      <p>Coordinación del Centro de Demostraciones de Ciencia y Tecnología (INET) y del Centro Provincial de Educación Tecnológica Nº2 de General Roca.</p>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-year">1992</div>
+      <h3>Inicio docente – Río Negro</h3>
+      <p>Comienzo como Profesor de Física, Informática y Educación Tecnológica en escuelas públicas y privadas de la Provincia de Río Negro.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FORMACION -->
+<section id="formacion">
+  <div class="section-header reveal">
+    <div class="section-label">Estudios y Especializaciones</div>
+    <h2>Formación <em>Académica</em></h2>
+  </div>
+
+  <div class="formation-grid">
+    <div class="formation-card reveal">
+      <div class="formation-year-badge">2012</div>
+      <div>
+        <h3>Especialista en Educación y Nuevas Tecnologías</h3>
+        <div class="institution">FLACSO – Facultad Latinoamericana de Ciencias Sociales</div>
+      </div>
+    </div>
+
+    <div class="formation-card reveal">
+      <div class="formation-year-badge">2011</div>
+      <div>
+        <h3>Diplomado Superior en Ciencias Sociales con mención en Tecnologías</h3>
+        <div class="institution">FLACSO – Facultad Latinoamericana de Ciencias Sociales</div>
+      </div>
+    </div>
+
+    <div class="formation-card reveal">
+      <div class="formation-year-badge">1998</div>
+      <div>
+        <h3>Programa de Formación de Capacitadores en Educación Tecnológica (5 años)</h3>
+        <div class="institution">INET – Instituto Nacional de Educación Tecnológica</div>
+      </div>
+    </div>
+
+    <div class="formation-card reveal">
+      <div class="formation-year-badge">1992</div>
+      <div>
+        <h3>Profesor de Física</h3>
+        <div class="institution">Terciario – Provincia de Buenos Aires</div>
+      </div>
+    </div>
+
+    <div class="formation-card reveal">
+      <div class="formation-year-badge">1983</div>
+      <div>
+        <h3>Estudios de Profesorado de Química</h3>
+        <div class="institution">Provincia de Buenos Aires</div>
+      </div>
+    </div>
+
+    <div class="formation-card reveal">
+      <div class="formation-year-badge">1982</div>
+      <div>
+        <h3>Bachiller en Ciencias Exactas</h3>
+        <div class="institution">Merlo, Provincia de Buenos Aires</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTES / ORGANISMOS -->
+<section id="clientes">
+  <div class="section-header reveal" style="text-align:center;">
+    <div class="section-label" style="justify-content:center;">Organismos con los que colaboró</div>
+    <h2>Respaldo <em>institucional</em></h2>
+  </div>
+  <div class="clients-logos">
+    <div class="client-logo">BID</div>
+    <div class="client-logo">PNUD</div>
+    <div class="client-logo">FLACSO</div>
+    <div class="client-logo">INET</div>
+    <div class="client-logo">UNCOMA</div>
+    <div class="client-logo">Min. Educación RN</div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="contact-wrapper">
+    <div class="contact-info reveal">
+      <div class="section-label">Trabajemos juntos</div>
+      <h2>¿Tiene un <em>proyecto</em> en mente?</h2>
+      <p>Estoy disponible para consultoría, asesoramiento institucional, capacitaciones y desarrollo de proyectos educativos. Completá el formulario y me comunico a la brevedad.</p>
+
+      <div class="contact-detail">
+        <span class="icon">📧</span>
+        <span>marcelo.palavecino@gmail.com</span>
+      </div>
+      <div class="contact-detail">
+        <span class="icon">📱</span>
+        <span>299 504-6964</span>
+      </div>
+      <div class="contact-detail">
+        <span class="icon">📍</span>
+        <span>Cipolletti, Río Negro, Argentina</span>
+      </div>
+    </div>
+
+    <div class="contact-form reveal">
+      <div id="form-fields">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" placeholder="Su nombre" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="su@email.com" required>
+          </div>
+          <div class="form-group">
+            <label for="telefono">Teléfono</label>
+            <input type="tel" id="telefono" placeholder="+54 ...">
+          </div>
+          <div class="form-group">
+            <label for="organizacion">Organización</label>
+            <input type="text" id="organizacion" placeholder="Institución / Empresa">
+          </div>
+          <div class="form-group full">
+            <label for="servicio">Servicio de interés</label>
+            <select id="servicio">
+              <option value="">Seleccionar...</option>
+              <option value="tics">Consultoría en Nuevas Tecnologías y Educación</option>
+              <option value="gestion">Asesoramiento en Gestión Institucional</option>
+              <option value="didactica">Modelos Didácticos para Ciencias y Tecnología</option>
+              <option value="capacitacion">Capacitación Docente</option>
+              <option value="otro">Otro</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" placeholder="Describa brevemente su proyecto o consulta..."></textarea>
+          </div>
+        </div>
+        <button class="form-submit" onclick="enviarConsulta()">Enviar Consulta →</button>
+        <p class="form-note">Su información es tratada con absoluta confidencialidad.</p>
+      </div>
+
+      <div id="form-success">
+        <div style="font-size:3rem;margin-bottom:1rem;">✅</div>
+        <h4>¡Consulta enviada!</h4>
+        <p>Gracias por contactarse. Me comunicaré con usted a la brevedad.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">Marcelo Daniel Palavecino</div>
+  <p>Consultor en Educación y Nuevas Tecnologías · Cipolletti, Río Negro</p>
+  <p style="font-size:0.72rem;color:#3a4a5e;">© 2026</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => observer.observe(el));
+
+  // Form submit
+  function enviarConsulta() {
+    const nombre = document.getElementById('nombre').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const servicio = document.getElementById('servicio').value;
+    const mensaje = document.getElementById('mensaje').value.trim();
+
+    if (!nombre || !email) {
+      alert('Por favor complete su nombre y email.');
+      return;
+    }
+
+    // Build mailto link
+    const asunto = encodeURIComponent('Consulta desde sitio web - ' + (servicio || 'General'));
+    const tel = document.getElementById('telefono').value.trim();
+    const org = document.getElementById('organizacion').value.trim();
+    const body = encodeURIComponent(
+      'Nombre: ' + nombre + '\n' +
+      'Email: ' + email + '\n' +
+      (tel ? 'Teléfono: ' + tel + '\n' : '') +
+      (org ? 'Organización: ' + org + '\n' : '') +
+      'Servicio: ' + (servicio || 'No especificado') + '\n\n' +
+      'Mensaje:\n' + mensaje
+    );
+
+    window.location.href = 'mailto:marcelo.palavecino@gmail.com?subject=' + asunto + '&body=' + body;
+
+    document.getElementById('form-fields').style.display = 'none';
+    document.getElementById('form-success').style.display = 'block';
+  }
+</script>
+</body>
+</html>
